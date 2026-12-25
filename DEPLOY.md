@@ -20,13 +20,18 @@ npm i react react-dom esbuild
 node build.mjs        # writes ./index.html (~525 KB)
 ```
 
-## Publish (GitHub web UI — the usual path)
-1. Bump the cache name in `sw.js` (`q7m-dash-v4` -> `v5`, ...) so installed apps/PWA pick up the new build.
-2. Delete the old file first: open `index.html` -> More file actions -> Delete file -> commit. **Wait until it is gone from the tree.**
-   GitHub's upload page renames a file that still exists (`index (2).html`) and keeps a per-session counter even after a delete — that breaks the live URL.
-3. `/upload/main` -> upload `index.html` -> commit. If it landed as `index (N).html`, open `/edit/main/index%20(N).html`, set File name back to `index.html`, commit.
-4. Same delete-then-upload dance for `sw.js` when it changes (or edit it directly on the edit page — it is small).
-5. Wait ~45 s, then open `https://mohamedhawary-1.github.io/q7m-dash/?v=<n>` and check the numbers and the «آخر تحديث» line.
+## Publish (branch + PR — الطريقة اللي بتنجح)
+الطرق القديمة كلها بتكسر اللينك: GitHub بيرفض إعادة تسمية ملف لاسم موجود بالفعل (رسالة «A file with the same name already exists»)، وصفحة الرفع بتعيد تسمية الملف المكرر (`index (2).html`)، والمسح-وبعدين-الرفع بيسيب الموقع واقع دقيقة. النشر بقى على فرع ودمج:
+
+1. زوّد رقم الكاش في `sw.js` (`q7m-dash-v13` -> `v14`, ...) عشان الأجهزة المثبتة تجيب النسخة الجديدة.
+2. اعمل فرع جديد من `main`: صفحة `/branches` -> New branch.
+3. على الفرع (مش على main): امسح `index.html` و`sw.js` (More file actions -> Delete file). الموقع شغال عادي لأن `main` ما اتلمسش.
+4. نفس الفرع: `/upload/<branch>` -> ارفع النسخة الجديدة بالاسمين الصح `index.html` و`sw.js` (لو رفعت الاتنين قبل الكوميت يبقوا كوميت واحد) -> Commit.
+5. افتح PR: `/compare/main...<branch>` -> Create pull request -> Merge. الدمج بيستبدل الملفين في كوميت واحد، فمفيش لحظة اللينك واقع فيها.
+6. استنى ~45 ثانية، بعدها افتح `https://mohamedhawary-1.github.io/q7m-dash/?v=<timestamp>` واتأكد من الأرقام وسطر «آخر تحديث».
+7. امسح الفرع بعد الدمج، ومتسيبش أي ملفات مؤقتة (`index-tmp.html` وأخواتها) في `main`؛ امسحها على الفرع قبل الدمج.
+
+ملاحظة: تعديل `index.html` باليد ممنوع، دايماً rebuild من `App.tsx`.
 
 ## Live YouTube numbers
 `index.html` fetches on load:
