@@ -1,5 +1,5 @@
  /* نسخة الكاش — زوّد الرقم ده مع كل نشر عشان الأجهزة المثبتة تجيب النسخة الجديدة */
-const CACHE = 'q7m-dash-v11';
+const CACHE = 'q7m-dash-v12';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
