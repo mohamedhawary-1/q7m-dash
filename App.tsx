@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
    أي رقم مش مقروء من مصدره = «—». ممنوع رقم مخترع.
    ------------------------------------------------------------------ */
 
-const UPDATED = '24 ديسمبر 2026، 7:15 م';
+const UPDATED = '25 ديسمبر 2026، 2:52 ص';
 
 /* أرقام يوتيوب الحقيقية بتتقرأ من YouTube Data API أول ما الصفحة تفتح.
    لو الطلب فشل (نت / مفتاح) الصفحة بتعرض آخر رقم محفوظ في المصفوفات تحت. */
@@ -52,7 +52,7 @@ const stats: { label: string; value: string; sub: string; tone: Tone }[] = [
 
 const offers: { label: string; value: string; sub: string; tone: Tone }[] = [
     { label: 'كفيل', value: '3', sub: 'عروض مستنية', tone: 'green' },
-    { label: 'نفذلي', value: '7', sub: 'عروض مستنية', tone: 'blue' },
+    { label: 'نفذلي', value: '6', sub: 'عروض مستنية', tone: 'blue' },
     { label: 'مستقل', value: '0', sub: 'عرض مقدم', tone: 'pink' },
 ];
 
@@ -81,7 +81,7 @@ const team: { role: string; icon: string; tone: Tone; desc: string; tools: Tool[
         desc: 'بينشر الشورت اليومي ٦ م على القناتين وبيرفع على تيك توك.',
         tools: [
             { name: 'YouTube Studio (قناتين)', status: 'شغال', last: 'النهاردة 5:32 م' },
-            { name: 'TikTok', status: 'شغال', last: 'النهاردة 7:12 م' },
+            { name: 'TikTok', status: 'شغال', last: '24 ديسمبر 8:50 م' },
             { name: 'Facebook Page', status: 'محتاج تدخل', last: '—' },
             { name: 'Instagram', status: 'موقوف', last: '—' },
         ],
@@ -111,7 +111,7 @@ const team: { role: string; icon: string; tone: Tone; desc: string; tools: Tool[
         tone: 'green',
         desc: 'تقديم عروض على مشاريع كفيل ومتابعة الردود.',
         tools: [
-            { name: 'kafiil.com', status: 'شغال', last: 'النهاردة 7:06 م' },
+            { name: 'kafiil.com', status: 'شغال', last: 'النهاردة 2:52 ص' },
         ],
     },
     {
@@ -120,7 +120,7 @@ const team: { role: string; icon: string; tone: Tone; desc: string; tools: Tool[
         tone: 'beige',
         desc: 'تقديم عروض على مشاريع نفذلي.',
         tools: [
-            { name: 'nafezly.com', status: 'شغال', last: 'النهاردة 7:11 م' },
+            { name: 'nafezly.com', status: 'شغال', last: 'النهاردة 2:52 ص' },
         ],
     },
     {
@@ -129,7 +129,7 @@ const team: { role: string; icon: string; tone: Tone; desc: string; tools: Tool[
         tone: 'pink',
         desc: 'توزيع نفس المحتوى على تيك توك وإنستجرام.',
         tools: [
-            { name: 'TikTok', status: 'شغال', last: 'النهاردة 7:12 م' },
+            { name: 'TikTok', status: 'شغال', last: '24 ديسمبر 8:50 م' },
             { name: 'Instagram', status: 'موقوف', last: '—' },
             { name: 'Facebook', status: 'موقوف', last: '—' },
         ],
@@ -157,10 +157,10 @@ const reportRows = [
     { metric: 'مشاهدة العربية آخر 28 يوم', value: '5.6 ألف', source: 'يوتيوب ستوديو · 6:48 م' },
     { metric: 'مشتركين القناة الإنجليزية', value: '5', source: 'يوتيوب ستوديو · 6:50 م' },
     { metric: 'مشاهدة الإنجليزية آخر 28 يوم', value: '2.2 ألف', source: 'يوتيوب ستوديو · 6:50 م' },
-    { metric: 'متابعين تيك توك', value: '27', source: 'TikTok Studio · 7:12 م' },
-    { metric: 'مشاهدات تيك توك آخر 28 يوم', value: '7.8 ألف', source: 'TikTok Studio · آخر 28 يوم · 7:12 م' },
-    { metric: 'عروض كفيل المنتظرة', value: '3', source: 'كفيل · 7:06 م' },
-    { metric: 'عروض نفذلي المنتظرة', value: '7', source: 'نفذلي · 7:11 م' },
+    { metric: 'متابعين تيك توك', value: '27', source: 'TikTok Studio · 24 ديسمبر 8:50 م' },
+    { metric: 'مشاهدات تيك توك آخر 28 يوم', value: '7.8 ألف', source: 'TikTok Studio · آخر 28 يوم · 24 ديسمبر 8:50 م' },
+    { metric: 'عروض كفيل المنتظرة', value: '3', source: 'كفيل · 2:52 ص' },
+    { metric: 'عروض نفذلي المنتظرة', value: '6', source: 'نفذلي · 2:52 ص' },
     { metric: 'عروض مستقل', value: '0 (قيد المراجعة)', source: 'مستقل · 2:49 م' },
     { metric: 'فيديوهات مجدولة', value: '16', source: 'يوتيوب ستوديو · 6:05 ص' },
 ];
