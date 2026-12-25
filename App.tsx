@@ -42,10 +42,10 @@ type Tone = 'pink' | 'beige' | 'green' | 'blue';
 type Status = 'شغال' | 'موقوف' | 'محتاج تدخل';
 
 const stats: { label: string; value: string; sub: string; tone: Tone }[] = [
-    { label: 'مشتركين', value: '17', sub: 'القناة العربية', tone: 'pink' },
-    { label: 'مشاهدة', value: '5.6 ألف', sub: 'العربية · 28 يوم', tone: 'beige' },
-    { label: 'مشتركين', value: '5', sub: 'القناة الإنجليزية', tone: 'blue' },
-    { label: 'مشاهدة', value: '2.2 ألف', sub: 'الإنجليزية · 28 يوم', tone: 'green' },
+    { label: 'مشتركين', value: '21', sub: 'القناة العربية', tone: 'pink' },
+    { label: 'مشاهدة', value: '5.7 ألف', sub: 'العربية · إجمالي', tone: 'beige' },
+    { label: 'مشتركين', value: '6', sub: 'القناة الإنجليزية', tone: 'blue' },
+    { label: 'مشاهدة', value: '2.3 ألف', sub: 'الإنجليزية · إجمالي', tone: 'green' },
     { label: 'متابعين', value: '27', sub: 'تيك توك', tone: 'pink' },
     { label: 'مشاهدة', value: '7.8 ألف', sub: 'تيك توك · آخر 28 يوم', tone: 'beige' },
 ];
@@ -66,9 +66,9 @@ const content: { label: string; value: string; sub: string; tone: Tone }[] = [
 ];
 
 const results: { label: string; value: string; tone: Tone }[] = [
-    { label: 'نجاحات', value: '4', tone: 'green' },
+    { label: 'نجاحات', value: '3', tone: 'green' },
     { label: 'إخفاقات', value: '5', tone: 'pink' },
-    { label: 'مهام بكرة', value: '4', tone: 'blue' },
+    { label: 'مهام بكرة', value: '2', tone: 'blue' },
 ];
 
 type Tool = { name: string; status: Status; last: string };
@@ -153,10 +153,10 @@ const monitors = [
 ];
 
 const reportRows = [
-    { metric: 'مشتركين القناة العربية', value: '17', source: 'يوتيوب ستوديو · 6:48 م' },
-    { metric: 'مشاهدة العربية آخر 28 يوم', value: '5.6 ألف', source: 'يوتيوب ستوديو · 6:48 م' },
-    { metric: 'مشتركين القناة الإنجليزية', value: '5', source: 'يوتيوب ستوديو · 6:50 م' },
-    { metric: 'مشاهدة الإنجليزية آخر 28 يوم', value: '2.2 ألف', source: 'يوتيوب ستوديو · 6:50 م' },
+    { metric: 'مشتركين القناة العربية', value: '21', source: 'يوتيوب API · 25 ديسمبر 2026، 4:15 ص' },
+    { metric: 'مشاهدة العربية إجمالي', value: '5.7 ألف', source: 'يوتيوب API · 25 ديسمبر 2026، 4:15 ص' },
+    { metric: 'مشتركين القناة الإنجليزية', value: '6', source: 'يوتيوب API · 25 ديسمبر 2026، 4:15 ص' },
+    { metric: 'مشاهدة الإنجليزية إجمالي', value: '2.3 ألف', source: 'يوتيوب API · 25 ديسمبر 2026، 4:15 ص' },
     { metric: 'متابعين تيك توك', value: '27', source: 'TikTok Studio · 24 ديسمبر 8:50 م' },
     { metric: 'مشاهدات تيك توك آخر 28 يوم', value: '7.8 ألف', source: 'TikTok Studio · آخر 28 يوم · 24 ديسمبر 8:50 م' },
     { metric: 'عروض كفيل المنتظرة', value: '3', source: 'كفيل · 3:53 ص' },
@@ -167,16 +167,15 @@ const reportRows = [
 
 const notes = {
     wins: [
-        'القناة العربية: 17 مشترك و5.6 ألف مشاهدة في آخر 28 يوم، وأحدث شورت جاب 1.0 ألف في أول يوم.',
-        'تيك توك: 7.8 ألف مشاهدة في آخر 28 يوم و27 متابع، وأعلى فيديو 1,012 مشاهدة.',
+        'القناة العربية: 21 مشترك و5.7 ألف مشاهدة إجماليًا.',
+        'تيك توك: 7.8 ألف مشاهدة في آخر 28 يوم و27 متابع.',
         'كفيل: خدمة التفريغ الصوتي منشورة وشغالة من 17 ديسمبر.',
-        'مستقل: ملفات الأعمال اترفعت والطلب اتقدم تاني النهاردة 2:36 م.',
     ],
     losses: [
-        'مستقل: طلب الانضمام اترفض النهاردة 1:19 م بسبب نقص ملفات الأعمال.',
+        'مستقل: الطلب اترفض نهائيًا — إعادة التقديم بعد ٣ شهور (نماذج أعمال محسوبة AI أو منسوخة).',
         'نفذلي: عرضين اتقفلوا من غير قبول (60601 و60091).',
         'كفيل: 8 عروض مستبعدة و0 قبول و0 مشروع مكتمل.',
-        'القناة الإنجليزية: 5 مشتركين و2.2 ألف مشاهدة آخر 28 يوم.',
+        'القناة الإنجليزية: 6 مشتركين و2.3 ألف مشاهدة إجماليًا.',
         'إنستجرام: خطة المتابعة اتوقفت 17 ديسمبر من غير نتيجة.',
     ],
     tomorrow: [
@@ -350,8 +349,8 @@ function App() {    const [alertsOpen, setAlertsOpen] = useState(false);
         ? stats.map((s) => {
               if (s.sub === 'القناة العربية') return { ...s, value: String(live.arSubs) };
               if (s.sub === 'القناة الإنجليزية') return { ...s, value: String(live.enSubs) };
-              if (s.sub === 'العربية · 28 يوم') return { ...s, value: fmt(live.arViews), sub: 'العربية · إجمالي' };
-              if (s.sub === 'الإنجليزية · 28 يوم') return { ...s, value: fmt(live.enViews), sub: 'الإنجليزية · إجمالي' };
+              if (s.sub === 'العربية · إجمالي') return { ...s, value: fmt(live.arViews), sub: 'العربية · إجمالي' };
+              if (s.sub === 'الإنجليزية · إجمالي') return { ...s, value: fmt(live.enViews), sub: 'الإنجليزية · إجمالي' };
               return s;
           })
         : stats;
@@ -360,8 +359,8 @@ function App() {    const [alertsOpen, setAlertsOpen] = useState(false);
         ? reportRows.map((r) => {
               if (r.metric === 'مشتركين القناة العربية') return { ...r, value: String(live.arSubs), source: 'يوتيوب API · ' + live.at };
               if (r.metric === 'مشتركين القناة الإنجليزية') return { ...r, value: String(live.enSubs), source: 'يوتيوب API · ' + live.at };
-              if (r.metric === 'مشاهدة العربية آخر 28 يوم') return { ...r, metric: 'مشاهدة العربية إجمالي', value: fmt(live.arViews), source: 'يوتيوب API · ' + live.at };
-              if (r.metric === 'مشاهدة الإنجليزية آخر 28 يوم') return { ...r, metric: 'مشاهدة الإنجليزية إجمالي', value: fmt(live.enViews), source: 'يوتيوب API · ' + live.at };
+              if (r.metric === 'مشاهدة العربية إجمالي') return { ...r, value: fmt(live.arViews), source: 'يوتيوب API · ' + live.at };
+              if (r.metric === 'مشاهدة الإنجليزية إجمالي') return { ...r, value: fmt(live.enViews), source: 'يوتيوب API · ' + live.at };
               return r;
           })
         : reportRows;
